@@ -10,8 +10,15 @@ mon = [
 
 gio_hang = {}  # mã món -> số lượng trong giỏ
 
+
 def them_vao_gio(ma_mon, so_luong):
-    pass
+    for item in mon:
+        if item["ma"] == ma_mon:
+            so_luong_hien_tai = gio_hang.get(ma_mon, 0)
+            gio_hang[ma_mon] = so_luong_hien_tai + so_luong
+            return True
+
+    return False
 
 def xem_gio_hang():
     pass
@@ -21,3 +28,4 @@ def thanh_toan(tien_khach_dua):
 
 if __name__ == "__main__":
     print("Đặt món căng tin")
+
