@@ -8,14 +8,29 @@ mon = [
     {"ma": "M03", "ten": "Trà đá", "gia": 5000, "con_lai": 20},
 ]
 
-gio_hang = {}  # mã món -> số lượng trong giỏ
+gio_hang = {} 
 
 
 def them_vao_gio(ma_mon, so_luong):
+   
+    if not isinstance(so_luong, int) or isinstance(so_luong, bool) or so_luong <= 0:
+        return False
+
+   
     for item in mon:
         if item["ma"] == ma_mon:
+
+           
             so_luong_hien_tai = gio_hang.get(ma_mon, 0)
-            gio_hang[ma_mon] = so_luong_hien_tai + so_luong
+
+       
+            tong_so_luong = so_luong_hien_tai + so_luong
+
+        
+            if tong_so_luong > item["con_lai"]:
+                return False
+
+            gio_hang[ma_mon] = tong_so_luong
             return True
 
     return False
